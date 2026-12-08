@@ -5,10 +5,12 @@ import MDXRemote from './MDXRemote';
 import './markdown.css';
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const dirs = await getDirs();
@@ -16,7 +18,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const post = await getPost(params.slug);
+  const { slug } = await params;
+  const post = await getPost(slug);
   const { title, date, summary } = post;
 
   return {
@@ -43,8 +46,9 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-export default async function Page(props: Props) {
-  const post = await getPost(props.params.slug);
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const post = await getPost(slug);
   const { title, date, timeToRead, content } = post;
 
   return (

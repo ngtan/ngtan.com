@@ -72,7 +72,10 @@ export default function RootLayout({
       <meta name="msapplication-TileColor" content="#000000" />
       <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
       <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
-      <meta name="business-profile-verification" content="TnbJJtcAr_yYBnPC9nYqeQEUJz_3CZjBUV9F_sNHfc0">
+      <meta
+        name="business-profile-verification"
+        content="TnbJJtcAr_yYBnPC9nYqeQEUJz_3CZjBUV9F_sNHfc0"
+      />
       <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
       <GoogleAnalytics gaId="UA-62536885-4" />
       <body className="bg-white text-black antialiased dark:bg-gray-950 dark:text-white">
